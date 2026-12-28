@@ -19,5 +19,4 @@
 
 ## Contact
 - **Email:** ermiajabbary8285@gmail.com
-- **Phone:** +98 922 691 4228
 - **Location:** Karaj, Iran
