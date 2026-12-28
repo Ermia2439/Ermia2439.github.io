@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ermia Jabbari — 3D &amp; Technical Artist Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #131922;
+      --surface-hover: #1a2230;
+      --border: #222d3d;
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Tahoma', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Vazirmatn', 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 20, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid; place-items: center;
+      font-weight: 800; color: #fff; font-size: 15px;
+    }
+    .brand-name { font-weight: 700; font-size: 16px; }
+    .brand-role { font-size: 12px; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); border-color: transparent; }
+
+    .hero {
+      max-width: 1240px; margin: 0 auto;
+      padding: 44px 24px 30px; border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 12px; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; font-weight: 800; margin-bottom: 14px; }
+    .hero p { max-width: 820px; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .skills-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 5px 11px; border-radius: 7px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 12px; color: #cbd5e1; font-weight: 500;
+    }
+
+    .controls {
+      max-width: 1240px; margin: 0 auto; padding: 22px 24px 12px;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .tab {
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab:hover { color: var(--text); border-color: var(--accent); }
+    .tab.active { background: var(--accent); color: #07131f; border-color: var(--accent); }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 16px 24px 64px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(345px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.5); }
+    .card.hidden { display: none; }
+    .card-cover {
+      position: relative; aspect-ratio: 16 / 10; background: #0d1219; overflow: hidden; cursor: pointer;
+    }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .card-cover:hover img { transform: scale(1.03); }
+    .img-count {
+      position: absolute; bottom: 10px; inset-inline-end: 10px;
+      background: rgba(11, 15, 20, 0.84); color: #fff; font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .badge-cat {
+      position: absolute; top: 10px; inset-inline-start: 10px;
+      background: rgba(11, 15, 20, 0.86); color: var(--accent); font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-title { font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+    .card-desc { font-size: 13.5px; color: var(--muted); flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tag {
+      font-size: 11px; padding: 3px 8px; border-radius: 5px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .thumbs { display: flex; gap: 6px; overflow-x: auto; padding-top: 6px; }
+    .thumbs img {
+      width: 56px; height: 40px; object-fit: cover; border-radius: 5px;
+      border: 1px solid var(--border); cursor: pointer; opacity: 0.78;
+      transition: opacity 0.15s, border-color 0.15s; flex-shrink: 0;
+    }
+    .thumbs img:hover { opacity: 1; border-color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 24px;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(5, 8, 12, 0.94);
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      width: 100%; max-width: 1160px; display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 12px; gap: 12px;
+    }
+    .lb-title { font-weight: 700; font-size: 15px; }
+    .lb-close {
+      background: var(--surface); border: 1px solid var(--border); color: #fff;
+      padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600;
+    }
+    .lb-stage {
+      position: relative; max-width: 1160px; max-height: 76vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-stage img {
+      max-width: 100%; max-height: 76vh; object-fit: contain;
+      border-radius: 8px; border: 1px solid var(--border); background: #0d1219;
+    }
+    .lb-nav { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+    .lb-caption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; max-width: 820px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">EJ</div>
+        <div>
+          <div class="brand-name" data-en="Ermia Jabbari" data-fa="ارمیا جباری">Ermia Jabbari</div>
+          <div class="brand-role" data-en="3D Artist &amp; Technical Artist" data-fa="طراح سه‌بعدی و تکنیکال آرتیست">3D Artist &amp; Technical Artist</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn" id="langToggle" type="button">نسخه فارسی</button>
+        <a class="btn" href="https://github.com/Ermia2439" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="mailto:ermiajabbary8285@gmail.com" data-en="Contact Me" data-fa="تماس با من">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag" data-en="Karaj, Iran · Open to Game Studio Roles &amp; Targeted Internships" data-fa="کرج، ایران · آماده همکاری تمام‌وقت (جونیور/مید) و کارآموزی هدفمند در استودیوهای بازی‌سازی">Karaj, Iran · Open to Game Studio Roles &amp; Targeted Internships</span>
+    <h1 data-en="3D Modeling, Procedural Shaders &amp; Technical Art" data-fa="مدلسازی سه‌بعدی، شیدرنویسی و تکنیکال آرت">3D Modeling, Procedural Shaders &amp; Technical Art</h1>
+    <p data-en="3D &amp; Technical Artist active since 2020 with 1 year of high-volume production experience (100+ sculpted &amp; resin-printed assets) and a strong programming background (Python, C#, C++, Lua, HLSL). Includes full WIP breakdowns, node graphs, wireframes, custom Blender Python add-ons, and physical resin-print proof." data-fa="طراح سه‌بعدی و تکنیکال آرتیست فعال از سال ۲۰۲۰ با یک سال سابقه تولید پرحجم (بیش از ۱۰۰ مدل اسکالپت و پرینت رزینی) و پیشینه قوی برنامه‌نویسی (Python، C#، C++، Lua، HLSL). شامل مستندات کامل فرآیند ساخت، نودگراف شیدرها، وایرفریم، افزونه پایتون بلندر و عکس‌های واقعی پرینت سه‌بعدی.">3D &amp; Technical Artist active since 2020 with 1 year of high-volume production experience (100+ sculpted &amp; resin-printed assets) and a strong programming background (Python, C#, C++, Lua, HLSL). Includes full WIP breakdowns, node graphs, wireframes, custom Blender Python add-ons, and physical resin-print proof.</p>
+    <div class="skills-bar">
+      <span class="pill">Blender (5+ yrs)</span>
+      <span class="pill">Substance Painter</span>
+      <span class="pill">Unity 6 URP · Shader Graph</span>
+      <span class="pill">Procedural Shaders &amp; Baking</span>
+      <span class="pill">Blender Python Add-ons</span>
+      <span class="pill">Quad Wireframe &amp; Hard-Surface</span>
+      <span class="pill">Rigging &amp; Hair Cards</span>
+      <span class="pill">Resin 3D Print Production</span>
+      <span class="pill">C# · C++ · Python · Lua · HLSL</span>
+    </div>
+  </section>
+
+  <div class="controls" id="filterBar">
+    <button class="tab active" data-filter="all" data-en="All Projects (11)" data-fa="همه پروژه‌ها (۱۱)">All Projects (11)</button>
+    <button class="tab" data-filter="techart" data-en="Technical Art &amp; Shaders" data-fa="تکنیکال آرت و شیدر">Technical Art &amp; Shaders</button>
+    <button class="tab" data-filter="viz" data-en="Commercial Viz &amp; PBR" data-fa="رندر تبلیغاتی و PBR">Commercial Viz &amp; PBR</button>
+    <button class="tab" data-filter="hardsurface" data-en="Hard-Surface &amp; Environments" data-fa="هاردسرفیس و محیط">Hard-Surface &amp; Environments</button>
+    <button class="tab" data-filter="character" data-en="Character &amp; Rigging" data-fa="کاراکتر و ریگ‌بندی">Character &amp; Rigging</button>
+    <button class="tab" data-filter="print3d" data-en="Physical 3D Prints &amp; Keycaps" data-fa="پرینت رزینی و کی‌کپ‌ها">Physical 3D Prints &amp; Keycaps</button>
+  </div>
+
+  <main>
+    <div class="grid" id="projectGrid"></div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="mailto:ermiajabbary8285@gmail.com">ermiajabbary8285@gmail.com</a>
+      <span>·</span>
+      <a href="tel:+989226914228">0922 691 4228</a>
+      <span>·</span>
+      <a href="https://github.com/Ermia2439" target="_blank" rel="noopener">github.com/Ermia2439</a>
+    </div>
+    <div data-en="© 2026 Ermia Jabbari — 3D &amp; Technical Art Portfolio" data-fa="© ۱۴۰۵ ارمیا جباری — پورتفولیوی طراحی سه‌بعدی و تکنیکال آرت">© 2026 Ermia Jabbari — 3D &amp; Technical Art Portfolio</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <div class="lb-title" id="lbTitle"></div>
+      <button class="lb-close" id="lbClose" type="button">✕ Close</button>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-caption" id="lbCaption"></div>
+    <div class="lb-nav">
+      <button class="btn" id="lbPrev" type="button">← Prev</button>
+      <span id="lbCounter" style="font-size:13px;color:var(--muted);"></span>
+      <button class="btn" id="lbNext" type="button">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: "unity-car-paint",
+        cat: "techart",
+        catLabel: { en: "Technical Art", fa: "تکنیکال آرت" },
+        title: {
+          en: "Unity 6.7 URP — Procedural Metallic Car Paint Shader",
+          fa: "شیدر رنگ بدنه ماشین در Unity 6.7 URP (Shader Graph)"
+        },
+        desc: {
+          en: "Real-time mobile-optimized (16-bit Half Precision) URP Lit Shader Graph with dual-tone Fresnel color shift, Clear Coat reflection, Voronoi micro-flake smoothness variation, and world-space camera distance fade to eliminate far-distance aliasing.",
+          fa: "شیدر بهینه‌شده برای موبایل (دقت ۱۶ بیتی Half Precision) در Unity URP شامل تغییر رنگ دوطیفه با Fresnel، لایه Clear Coat، اکلیل میکروسکوپی Voronoi و Distance-Fade بر اساس فاصله دوربین برای جلوگیری از Aliasing."
+        },
+        tags: ["Unity 6.7 LTS", "URP", "Shader Graph", "Half Precision", "Clear Coat"],
+        images: [
+          { src: "assets/unity_car_render.jpg", cap: { en: "Final real-time render in Unity 6.7 URP Indoors Studio (FlakeScale: 2000)", fa: "خروجی ریل‌تایم نهایی در صحنه استودیویی Unity 6.7 URP" } },
+          { src: "assets/unity_car_graph.jpg", cap: { en: "Complete Shader Graph node network with Half Precision and Distance Fade", fa: "نودگراف کامل شیدر همراه با تنظیمات Half Precision و Distance Fade" } }
+        ]
+      },
+      {
+        id: "dubai-city-addon",
+        cat: "techart",
+        catLabel: { en: "Tools & Pipeline", fa: "ابزارسازی و پایپ‌لاین" },
+        title: {
+          en: "Custom Blender Python Add-on (Ultimate Modifier Tools) + 13.19M-Tri Dubai Map",
+          fa: "افزونه پایتون اختصاصی بلندر (Ultimate Modifier Tools) + نقشه ۱۳ میلیونی دبی"
+        },
+        desc: {
+          en: "Built a custom Blender Python UI add-on (Ultimate Modifier Tools) with configurable delay and progress tracking to batch-apply heavy optimization modifiers and export ~20 large 3D-printable tiles (30–40 cm) of a repaired 13.19M-triangle Dubai architectural map without crashes.",
+          fa: "توسعه افزونه پایتون با رابط کاربری اختصاصی در بلندر (Ultimate Modifier Tools) برای Apply مرحله‌ای مودیفایرهای سنگین و Batch Export بدون کرشِ نقشه ۱۳.۱۹ میلیون مثلثی دبی (تقسیم‌شده به حدود ۲۰ قطعه ۳۰–۴۰ سانتی‌متری)."
+        },
+        tags: ["Blender Python Add-on", "UI Tooling", "13.2M Tris", "Batch Export"],
+        images: [
+          { src: "assets/addon_ui.jpg", cap: { en: "Custom Blender Python Add-on UI (Ultimate Modifier Tools) running in Blender", fa: "رابط کاربری افزونه پایتون اختصاصی Ultimate Modifier Tools در بلندر" } },
+          { src: "assets/dubai_city_map.jpg", cap: { en: "Repaired 13.19M-triangle Downtown Dubai mesh partitioned into ~20 printable tiles", fa: "مش اصلاح‌شده نقشه دبی (۱۳.۱۹ میلیون مثلث) تقسیم‌بندی‌شده برای خروجی Batch" } }
+        ]
+      },
+      {
+        id: "procedural-eye",
+        cat: "techart",
+        catLabel: { en: "Procedural Shading", fa: "شیدر Procedural" },
+        title: {
+          en: "100% Procedural Eye & Iris Shader (Blender)",
+          fa: "شیدر کاملاً Procedural چشم و عنبیه در بلندر"
+        },
+        desc: {
+          en: "Built entirely with Blender Shader Nodes (Voronoi, Noise, Linear Light, RGB Curves, Color Ramp, Bump) with zero image textures, producing organic iris fibers, sclera veins, and glossy cornea refraction.",
+          fa: "ساخته‌شده به‌صورت ۱۰۰٪ نودمحور بدون هیچ تکسچر عکسی (Voronoi، Noise، RGB Curves و Bump) برای ایجاد الیاف طبیعی عنبیه، رگ‌های چشم و بازتاب قرنیه."
+        },
+        tags: ["Blender Nodes", "Procedural Shader", "Look-Dev", "Zero Textures"],
+        images: [
+          { src: "assets/blender_eye_graph.jpg", cap: { en: "Iris procedural node graph & real-time viewport preview", fa: "نودگراف Procedural عنبیه همراه با پیش‌نمایش زنده" } },
+          { src: "assets/blender_eye_render.jpg", cap: { en: "Close-up eyeball shader render", fa: "نمای نزدیک از رندر نهایی شیدر چشم" } }
+        ]
+      },
+      {
+        id: "washing-machine-teaser",
+        cat: "viz",
+        catLabel: { en: "Commercial · NDA", fa: "پروژه تبلیغاتی · NDA" },
+        title: {
+          en: "Photorealistic Washing Machine Commercial Teaser (Client NDA)",
+          fa: "تیزر تبلیغاتی واقعی‌گرایانه ماشین لباسشویی (تحت NDA)"
+        },
+        desc: {
+          en: "Commercial product visualization and modern kitchen scene. Authored procedural node materials, baked PBR texture maps, and refined details via texture painting. Proprietary door-opening mechanism animation withheld under client NDA.",
+          fa: "پروژه تیزر تبلیغاتی محصول در محیط آشپزخانه مدرن. ساخت متریال‌های Procedural نودمحور، انجام PBR Baking و ویرایش نهایی با Texture Painting. (انیمیشن مکانیزم اختصاصی درب به دلیل محرمانگی کارفرما منتشر نشده است.)"
+        },
+        tags: ["Procedural → Bake", "Texture Painting", "Lighting", "Commercial Viz"],
+        images: [
+          { src: "assets/washer_render1.jpg", cap: { en: "Final photorealistic render in modern kitchen interior", fa: "رندر نهایی واقعی‌گرایانه در فضای آشپزخانه مدرن" } },
+          { src: "assets/washer_panel.jpg", cap: { en: "Close-up of LED control panel, brushed bevels, and baked textures", fa: "نمای نزدیک پنل LED، جزئیات بدنه و تکسچرهای Bakeشده" } },
+          { src: "assets/washer_dark.jpg", cap: { en: "Low-key studio lighting pass", fa: "نورپردازی استودیویی Low-Key" } },
+          { src: "assets/washer_kitchen_vp.jpg", cap: { en: "Full kitchen scene setup inside Blender viewport", fa: "چیدمان کامل صحنه و نورپردازی داخل Viewport بلندر" } }
+        ]
+      },
+      {
+        id: "automotive-hardsurface",
+        cat: "hardsurface",
+        catLabel: { en: "Wireframe & Hard-Surface", fa: "وایرفریم و هاردسرفیس" },
+        title: {
+          en: "Automotive Wheel Wireframe, BMW M3 GTR & Mechanical Hard-Surface",
+          fa: "وایرفریم رینگ خودرو، BMW M3 GTR، سلاح و پراپ‌های مکانیکی"
+        },
+        desc: {
+          en: "Clean all-quad SubD topology demonstrated on an automotive wheel rim, alongside BMW M3 GTR, bolt-action hunting rifle (with internal receiver WIP), WALL-E (with 3D-print support prep), EVE, and PS5 DualSense.",
+          fa: "توپولوژی تمام‌چهارضلعی (All-Quad) روی رینگ خودرو، همراه با مدل BMW M3 GTR، سلاح شکاری گلنگدنی (شامل مراحل ساخت مکانیزم داخلی)، ربات WALL-E و ساپورت‌گذاری پرینت، EVE و دسته PS5 DualSense."
+        },
+        tags: ["All-Quad Wireframe", "BMW M3 GTR", "Weapon WIP", "Hard-Surface"],
+        images: [
+          { src: "assets/wheel_wireframe.jpg", cap: { en: "Clean all-quad automotive wheel rim wireframe in Blender Edit Mode", fa: "وایرفریم تمیز و تمام‌چهارضلعی (All-Quad) رینگ خودرو در بلندر" } },
+          { src: "assets/bmw_m3_gtr.jpg", cap: { en: "BMW M3 GTR automotive hard-surface model", fa: "مدل هاردسرفیس خودروی BMW M3 GTR" } },
+          { src: "assets/rifle_bolt.jpg", cap: { en: "Close-up of bolt-action receiver and mechanical parts", fa: "نمای نزدیک مکانیزم گلنگدن و جزئیات سلاح" } },
+          { src: "assets/rifle_side.jpg", cap: { en: "Full side profile of bolt-action hunting rifle", fa: "نمای جانبی کامل سلاح شکاری" } },
+          { src: "assets/rifle_wip1.jpg", cap: { en: "WIP internal receiver channel topology", fa: "مرحله ساخت (WIP) شیار داخلی بدنه سلاح" } },
+          { src: "assets/rifle_wip2.jpg", cap: { en: "WIP magazine & trigger guard underside detail", fa: "مرحله ساخت زیرین خشاب و محافظ ماشه" } },
+          { src: "assets/walle_model.jpg", cap: { en: "WALL-E intricate mechanical hard-surface model", fa: "مدل مکانیکی پرجزئیات WALL-E" } },
+          { src: "assets/walle_supports.jpg", cap: { en: "WALL-E prepared with resin 3D-printing supports in slicer", fa: "آماده‌سازی و ساپورت‌گذاری WALL-E برای پرینت رزینی" } },
+          { src: "assets/eve_model.jpg", cap: { en: "EVE smooth curved SubD surface model", fa: "مدل سطوح منحنی SubD کاراکتر EVE" } },
+          { src: "assets/ps5_dualsense.jpg", cap: { en: "PS5 DualSense ergonomic hard-surface model (front)", fa: "مدل هاردسرفیس دسته PS5 DualSense (جلو)" } },
+          { src: "assets/ps5_angle2.jpg", cap: { en: "PS5 DualSense hard-surface model (3/4 rear angle)", fa: "نمای سه‌رخ و پشت دسته PS5 DualSense" } }
+        ]
+      },
+      {
+        id: "ellie-character-rig",
+        cat: "character",
+        catLabel: { en: "Rigging & Hair Cards", fa: "ریگ و Hair Cards" },
+        title: {
+          en: "Ellie (The Last of Us) — Armature Rigging & Hair Cards Pipeline",
+          fa: "کاراکتر الی — ریگ‌بندی کامل و پایپ‌لاین Hair Cards"
+        },
+        desc: {
+          en: "Complete character technical setup: cleaning and converting individual Hair Cards into Blender's Hair System via add-on (78K-tri viewport breakdown), full Armature rigging, facial hair grooming, and rifle posing.",
+          fa: "راه‌اندازی فنی کامل کاراکتر: پاکسازی و تبدیل تک‌تک Hair Cardها به سیستم موی بلندر با افزونه (همراه با نمای پنل و آمار ۷۸ هزار مثلث)، ریگ‌بندی کامل اسکلت، Grooming مو و پوزدهی با سلاح."
+        },
+        tags: ["Rigging", "Hair Cards", "Pipeline Breakdown", "Character Setup"],
+        images: [
+          { src: "assets/ellie_pipeline_ui.jpg", cap: { en: "Blender Hair Cards conversion pipeline breakdown alongside reference (78,342 tris)", fa: "نمای کامل پایپ‌لاین تبدیل Hair Cards به سیستم مو در بلندر کنار رفرنس" } },
+          { src: "assets/ellie_posed.jpg", cap: { en: "Posed character with cleaned Hair Cards & bolt-action rifle", fa: "پوزدهی کاراکتر همراه با Hair Cardهای آماده‌شده و سلاح" } },
+          { src: "assets/ellie_rig.jpg", cap: { en: "Full body Armature rig setup in Blender", fa: "ریگ‌بندی کامل اسکلت (Armature) در بلندر" } },
+          { src: "assets/ellie_hair.jpg", cap: { en: "Facial likeness & hair grooming pass", fa: "جزئیات چهره و Grooming مو" } }
+        ]
+      },
+      {
+        id: "nfh-diorama",
+        cat: "hardsurface",
+        catLabel: { en: "2.5D Level & Character", fa: "لِوِل 2.5D و کاراکتر" },
+        title: {
+          en: "Neighbors From Hell — Full 3D House Cutaway, Rooms & Character WIP",
+          fa: "بازسازی سه‌بعدی کامل خانه و کاراکتر بازی همسایه جهنمی"
+        },
+        desc: {
+          en: "Recreated the classic 2.5D multi-story house in 3D room-by-room (living room, kitchen, bathroom, bedroom, hallway, upright piano, roof tiles) plus full character creation from blockout to final sculpt.",
+          fa: "مدلسازی کامل خانه چندطبقه بازی به تفکیک تک‌تک اتاق‌ها (پذیرایی، آشپزخانه، حمام، اتاق خواب، پیانو و سفال سقف) همراه با روند ساخت کاراکتر از بلاک‌اوت تا اسکالپت نهایی."
+        },
+        tags: ["Environment", "2.5D Cutaway", "Room Assets", "Blockout → Final"],
+        images: [
+          { src: "assets/nfh_cutaway.jpg", cap: { en: "Full 4-level house cross-section modeled in Blender", fa: "مدل کامل مقطع عرضی خانه ۴ طبقه در بلندر" } },
+          { src: "assets/nfh_piano.jpg", cap: { en: "Detailed upright piano & interior prop close-up with Blender scene stats", fa: "نمای نزدیک مدلسازی پیانو و جزئیات داخلی" } },
+          { src: "assets/nfh_roof.jpg", cap: { en: "Modular clay roof tiles hard-surface detail", fa: "جزئیات ماژولار سفال‌های سقف" } },
+          { src: "assets/nfh_room1.jpg", cap: { en: "Basement workshop & storage room 3D layout", fa: "مدلسازی اتاق زیرزمین و ابزارها" } },
+          { src: "assets/nfh_room2.jpg", cap: { en: "Living room 3D blockout with furniture & piano", fa: "چیدمان سه‌بعدی اتاق نشیمن" } },
+          { src: "assets/nfh_room3.jpg", cap: { en: "Kitchen cabinets & appliances 3D room", fa: "مدلسازی اتاق آشپزخانه" } },
+          { src: "assets/nfh_room4.jpg", cap: { en: "Bedroom 3D layout & props", fa: "مدلسازی اتاق خواب" } },
+          { src: "assets/nfh_char_final.jpg", cap: { en: "Final sculpted character (3/4 view)", fa: "اسکالپت نهایی کاراکتر (نمای سه‌رخ)" } },
+          { src: "assets/nfh_char_front.jpg", cap: { en: "Final sculpted character (front view)", fa: "اسکالپت نهایی کاراکتر (نمای جلو)" } },
+          { src: "assets/nfh_char_blockout.jpg", cap: { en: "Early character blockout WIP stage", fa: "مرحله اولیه بلاک‌اوت کاراکتر (WIP)" } }
+        ]
+      },
+      {
+        id: "pbr-barrel",
+        cat: "viz",
+        catLabel: { en: "Game-Ready PBR", fa: "پراپ گیم‌ردی PBR" },
+        title: {
+          en: "Game-Ready Rusty Metal Barrel (PBR & Lighting)",
+          fa: "بشکه فلزی زنگ‌زده گیم‌ردی (بافت PBR و نورپردازی)"
+        },
+        desc: {
+          en: "Game-ready environmental prop featuring weathered paint, layered rust roughness contrast, and moody stone-environment lighting.",
+          fa: "پراپ محیطی گیم‌ردی با بافت رنگ پوسته‌شده، تضاد زبری زنگ‌زدگی و نورپردازی اتمسفریک در محیط سنگی."
+        },
+        tags: ["Game-Ready", "PBR Texturing", "Substance Painter", "Lighting"],
+        images: [
+          { src: "assets/pbr_barrel.jpg", cap: { en: "PBR textured rusty barrel rendered in stone dungeon scene", fa: "رندر بشکه زنگ‌زده PBR در محیط سنگی" } }
+        ]
+      },
+      {
+        id: "alcatraz-villa",
+        cat: "hardsurface",
+        catLabel: { en: "Terrain & Physical Print", fa: "محیط و خروجی واقعی" },
+        title: {
+          en: "Alcatraz Island (3D Terrain to Framed Physical Print) & Modern Villa",
+          fa: "جزیره آلکاتراز (از مدل سه‌بعدی تا قاب پرینت واقعی) و ویلای مدرن"
+        },
+        desc: {
+          en: "Full 3D terrain and architectural recreation of Alcatraz Island (Call of Duty) delivered as a framed physical 3D-printed display piece, alongside a modern villa with rooftop helipad and pool.",
+          fa: "مدلسازی کامل زمین و سازه‌های جزیره آلکاتراز (Call of Duty) همراه با عکس خروجی واقعی قاب‌شده و پرینت‌شده، به علاوه ویلای مدرن با هلی‌پد و استخر."
+        },
+        tags: ["Terrain", "Physical Print Proof", "Architecture", "Environment"],
+        images: [
+          { src: "assets/alcatraz_print1.jpg", cap: { en: "Physical 3D-printed & framed Call of Duty Alcatraz Island wall piece", fa: "خروجی واقعی پرینت سه‌بعدی و قاب‌شده نقشه جزیره آلکاتراز" } },
+          { src: "assets/alcatraz_print2.jpg", cap: { en: "Close-up angle of physical 3D-printed Alcatraz terrain relief", fa: "نمای نزدیک از برجستگی‌های پرینت واقعی جزیره آلکاتراز" } },
+          { src: "assets/alcatraz_island.jpg", cap: { en: "Original 3D Blender mesh of Alcatraz Island", fa: "مدل سه‌بعدی اصلی جزیره آلکاتراز در بلندر" } },
+          { src: "assets/villa_1.jpg", cap: { en: "Modern villa with rooftop helipad (front view)", fa: "ویلای مدرن با هلی‌پد (نمای جلو)" } },
+          { src: "assets/villa_2.jpg", cap: { en: "Modern villa with pool (rear view)", fa: "ویلای مدرن با استخر (نمای پشت)" } }
+        ]
+      },
+      {
+        id: "character-sculpts-brushes",
+        cat: "character",
+        catLabel: { en: "Sculpting & Custom Brushes", fa: "اسکالپت و براش کاستوم" },
+        title: {
+          en: "High-Detail Sculpting, Custom Alpha Brushes & Likeness Busts",
+          fa: "اسکالپت پرجزئیات، ساخت براش Alpha/Bump اختصاصی و پرتره واقعی"
+        },
+        desc: {
+          en: "6M-triangle Kratos armor sculpting WIP, custom authored stitch Alpha/Bump brushes in Blender, realistic human likeness portrait (front & profile), and stylized Arcane busts (Isha, Jinx, Vi).",
+          fa: "اسکالپت ۶ میلیون مثلثی زره و چهره کریتوس، ساخت براش دوخت (Alpha/Bump Map) اختصاصی در بلندر، اسکالپت پرتره واقعی (روبرو و نیم‌رخ) و سردیس‌های استایلایزد آیشا، جینکس و وای."
+        },
+        tags: ["6M-Tri Sculpt WIP", "Custom Alpha Brushes", "Likeness", "Stylized"],
+        images: [
+          { src: "assets/kratos_wip_stats.jpg", cap: { en: "Kratos armor detailing WIP in Blender (6,088,596 triangles)", fa: "نمای نزدیک اسکالپت زره کریتوس در بلندر (۶ میلیون مثلث)" } },
+          { src: "assets/kc_kratos.jpg", cap: { en: "Kratos bust final sculpt (3/4 right)", fa: "اسکالپت نهایی سردیس کریتوس (نمای راست)" } },
+          { src: "assets/kratos_angle2.jpg", cap: { en: "Kratos bust final sculpt (3/4 left)", fa: "اسکالپت نهایی سردیس کریتوس (نمای چپ)" } },
+          { src: "assets/brush_stitch_sphere.jpg", cap: { en: "Custom-authored Alpha/Bump stitch brush tested on sphere in Blender", fa: "تست براش دوخت اختصاصی (Alpha/Bump Map) روی کره در بلندر" } },
+          { src: "assets/brush_stitch_tile.jpg", cap: { en: "Source sculpt tile created to bake custom stitch Alpha/Bump brush", fa: "مدل پایه ساخته‌شده برای بیک کردن براش Alpha/Bump دوخت" } },
+          { src: "assets/portrait_front.jpg", cap: { en: "Realistic male portrait likeness sculpt (front)", fa: "اسکالپت پرتره واقعی (نمای روبرو)" } },
+          { src: "assets/portrait_side.jpg", cap: { en: "Realistic male portrait likeness sculpt (profile)", fa: "اسکالپت پرتره واقعی (نمای نیم‌رخ)" } },
+          { src: "assets/isha_bust.jpg", cap: { en: "Stylized Isha (Arcane) character bust (front)", fa: "سردیس استایلایزد آیشا (نمای جلو)" } },
+          { src: "assets/isha_back.jpg", cap: { en: "Isha bust rear armor/hair detailing in Blender", fa: "جزئیات پشت لباس و موی آیشا در بلندر" } },
+          { src: "assets/jinx_bust.jpg", cap: { en: "Stylized Jinx (Arcane) character bust", fa: "سردیس استایلایزد جینکس (Arcane)" } },
+          { src: "assets/vi_bust.jpg", cap: { en: "Stylized Vi (Arcane) character bust", fa: "سردیس استایلایزد وای (Arcane)" } }
+        ]
+      },
+      {
+        id: "keycaps-resin-proof",
+        cat: "print3d",
+        catLabel: { en: "Physical Resin Proof · 100+", fa: "مدرک پرینت رزینی · ۱۰۰+" },
+        title: {
+          en: "100+ Artisan Keycaps — Physical Resin Prints & 3D-Printable Vessels",
+          fa: "کلکسیون ۱۰۰+ کی‌کپ — عکس‌های واقعی پرینت رزینی و ظروف سه‌بعدی"
+        },
+        desc: {
+          en: "Physical resin-printed proof of 100+ manifold artisan keycaps produced during a 1-year production role (GG Star) — including Cherry MX stem tolerances, hand-painted finishes, and slicer-verified multi-part vessels.",
+          fa: "مستندات واقعی پرینت رزینی از کلکسیون بیش از ۱۰۰ کی‌کپ تولیدشده طی یک سال همکاری با GG Star (شامل دقت سوکت Cherry MX، نمونه‌های رنگ‌آمیزی‌شده و بررسی اسلایسر ظروف چندتکه)."
+        },
+        tags: ["Physical Resin Prints", "100+ Models", "Cherry MX Fit", "Slicer Verified"],
+        images: [
+          { src: "assets/resin_table.jpg", cap: { en: "Batch of physical resin 3D-printed keycaps fresh off production", fa: "مجموعه‌ای از خروجی‌های واقعی پرینت رزینی کی‌کپ‌ها" } },
+          { src: "assets/resin_thanos_front.jpg", cap: { en: "Physical resin-printed Thanos keycap held in hand (front detail)", fa: "خروجی واقعی پرینت رزینی کی‌کپ تانوس در دست (نمای جلو)" } },
+          { src: "assets/resin_thanos_side.jpg", cap: { en: "Physical resin-printed Thanos keycap (side bevel detail)", fa: "نمای جانبی پرینت رزینی کی‌کپ تانوس" } },
+          { src: "assets/resin_stem.jpg", cap: { en: "Precision Cherry MX cross-stem cavity on resin-printed keycap", fa: "دقت مهندسی سوکت Cherry MX در زیر کی‌کپ پرینت‌شده" } },
+          { src: "assets/resin_unicorn_painted.jpg", cap: { en: "Finished & hand-painted resin-printed Unicorn keycap", fa: "نمونه نهایی پرینت و رنگ‌آمیزی‌شده کی‌کپ تک‌شاخ" } },
+          { src: "assets/kc_ellie_numpad.jpg", cap: { en: "Full Numpad relief keycap set — Ellie (The Last of Us Part II)", fa: "پک کامل نام‌پد با طرح برجسته الی (The Last of Us II)" } },
+          { src: "assets/kc_gollum.jpg", cap: { en: "Gollum & The One Ring artisan keycap", fa: "کی‌کپ گالوم و حلقه یگانه" } },
+          { src: "assets/kc_joker_batman.jpg", cap: { en: "Stitched Joker / Batman split keycap", fa: "کی‌کپ ترکیب دوخته‌شده جوکر و بتمن" } },
+          { src: "assets/kc_michael.jpg", cap: { en: "Michael De Santa (GTA V) keycap", fa: "کی‌کپ مایکل (GTA V)" } },
+          { src: "assets/kc_franklin.jpg", cap: { en: "Franklin Clinton (GTA V) keycap", fa: "کی‌کپ فرانکلین (GTA V)" } },
+          { src: "assets/kc_thanos.jpg", cap: { en: "Thanos 3D sculpt before resin printing", fa: "مدل سه‌بعدی تانوس پیش از پرینت رزینی" } },
+          { src: "assets/kc_grogu.jpg", cap: { en: "Grogu in hover pram keycap", fa: "کی‌کپ گروگو" } },
+          { src: "assets/kc_elf.jpg", cap: { en: "Fantasy Elf keycap with filigree arch", fa: "کی‌کپ کاراکتر الف با نقوش اسلیمی" } },
+          { src: "assets/kc_groot.jpg", cap: { en: "Groot organic bark keycap", fa: "کی‌کپ گروت" } },
+          { src: "assets/kc_cap.jpg", cap: { en: "Captain America shield-bevel keycap", fa: "کی‌کپ کاپیتان آمریکا" } },
+          { src: "assets/kc_wow.jpg", cap: { en: "World of Warcraft monument sculpt (front)", fa: "مدل شمشیر و تندیس World of Warcraft" } },
+          { src: "assets/kc_wow_alt.jpg", cap: { en: "World of Warcraft monument sculpt (alternate angle)", fa: "نمای دیگر از تندیس World of Warcraft" } },
+          { src: "assets/kc_biohazard1.jpg", cap: { en: "Biohazard gas mask keycap (front)", fa: "کی‌کپ ماسک ضدگاز Biohazard (جلو)" } },
+          { src: "assets/kc_biohazard2.jpg", cap: { en: "Biohazard gas mask keycap (side)", fa: "کی‌کپ ماسک ضدگاز Biohazard (کنار)" } },
+          { src: "assets/kc_batman_face.jpg", cap: { en: "Batman sculpted keycap", fa: "کی‌کپ بتمن" } },
+          { src: "assets/lotus_slicer.jpg", cap: { en: "Multi-part Lotus bowl verified in 3D print slicer toolpath", fa: "تست مسیر پرینت ظرف نیلوفر داخل نرم‌افزار اسلایسر" } },
+          { src: "assets/bowl_lotus.jpg", cap: { en: "Multi-part 3D-printable lotus flower & lily pad bowl", fa: "ظرف گل نیلوفر چندتکه آماده پرینت سه‌بعدی" } },
+          { src: "assets/bowl_organic.jpg", cap: { en: "Organic stone-textured 3D-printable bowl", fa: "ظرف با لبه‌های ارگانیک و بافت سنگ" } },
+          { src: "assets/bowl_gold.jpg", cap: { en: "Gold leaf decorative bowl render", fa: "رندر ظرف برگ طلایی" } }
+        ]
+      }
+    ];
+
+    let lang = "en";
+    let activeFilter = "all";
+    let lbProject = null;
+    let lbIndex = 0;
+
+    function renderGrid() {
+      const grid = document.getElementById("projectGrid");
+      grid.innerHTML = "";
+      PROJECTS.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "card" + (activeFilter !== "all" && p.cat !== activeFilter ? " hidden" : "");
+        const cover = p.images[0];
+        const thumbsHtml = p.images.length > 1
+          ? `<div class="thumbs">${p.images.map((im, i) => `<img src="${im.src}" alt="" data-pid="${p.id}" data-idx="${i}" loading="lazy" />`).join("")}</div>`
+          : "";
+        card.innerHTML = `
+          <div class="card-cover" data-pid="${p.id}" data-idx="0">
+            <img src="${cover.src}" alt="${p.title[lang]}" loading="lazy" />
+            <span class="badge-cat">${p.catLabel[lang]}</span>
+            <span class="img-count">${p.images.length} ${lang === "en" ? (p.images.length > 1 ? "shots" : "shot") : "تصویر"}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${p.title[lang]}</h2>
+            <p class="card-desc">${p.desc[lang]}</p>
+            ${thumbsHtml}
+            <div class="card-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-pid]").forEach(el => {
+        el.addEventListener("click", () => {
+          openLightbox(el.dataset.pid, parseInt(el.dataset.idx, 10) || 0);
+        });
+      });
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.dataset[lang];
+      });
+      document.getElementById("langToggle").textContent = lang === "en" ? "نسخه فارسی" : "English";
+      renderGrid();
+      if (lbProject) updateLightbox();
+    }
+
+    function openLightbox(pid, idx) {
+      lbProject = PROJECTS.find(p => p.id === pid);
+      lbIndex = idx;
+      document.getElementById("lightbox").classList.add("open");
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      if (!lbProject) return;
+      const item = lbProject.images[lbIndex];
+      document.getElementById("lbTitle").textContent = lbProject.title[lang];
+      document.getElementById("lbImg").src = item.src;
+      document.getElementById("lbCaption").textContent = item.cap[lang];
+      document.getElementById("lbCounter").textContent = `${lbIndex + 1} / ${lbProject.images.length}`;
+      const multi = lbProject.images.length > 1;
+      document.getElementById("lbPrev").style.visibility = multi ? "visible" : "hidden";
+      document.getElementById("lbNext").style.visibility = multi ? "visible" : "hidden";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      lbProject = null;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "fa" : "en";
+      applyLang();
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+      renderGrid();
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.getElementById("lbPrev").addEventListener("click", () => {
+      if (!lbProject) return;
+      lbIndex = (lbIndex - 1 + lbProject.images.length) % lbProject.images.length;
+      updateLightbox();
+    });
+    document.getElementById("lbNext").addEventListener("click", () => {
+      if (!lbProject) return;
+      lbIndex = (lbIndex + 1) % lbProject.images.length;
+      updateLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lbProject) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+      if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
